@@ -13,18 +13,21 @@ A virtual fitting room. Upload a photo of yourself, generate a full-body model i
 
 ## Stack
 
-React 19, TypeScript, Vite 6, `@google/genai` (model `gemini-2.5-flash-image-preview`), Framer Motion, `react-image-crop`, tsParticles, `clsx`, `tailwind-merge`.
+React 19, TypeScript, Vite 6, a small Node proxy (`server/index.mjs`) using `@google/genai` (model `gemini-2.5-flash-image-preview`), Framer Motion, `react-image-crop`, tsParticles, `clsx`, `tailwind-merge`.
 
 ## Getting started
 
-Requires Node.js.
+Requires Node.js 22.9 or newer.
 
 ```bash
 npm install
-npm run dev       # Vite dev server
-npm run build     # production build into dist/
-npm run preview   # serve the production build
+cp .env.example .env.local   # then set GEMINI_API_KEY (git-ignored)
+npm run dev:all              # proxy (port 8787) + Vite dev server together
 ```
+
+Or run them separately: `npm run dev:server` and `npm run dev`. Vite forwards `/api` to the proxy.
+
+Production-style: `npm run build && npm start` serves `dist/` and the `/api/gemini/*` endpoints from one Node process (default `127.0.0.1:8787`; override with `PORT` / `HOST`). `npm run preview` serves only the static build, without the proxy.
 
 There is no test or lint script.
 
@@ -32,9 +35,9 @@ There is no test or lint script.
 
 | Variable | Purpose |
 |----------|---------|
-| `GEMINI_API_KEY` | Gemini API key, read from `.env.local` by `vite.config.ts` |
+| `GEMINI_API_KEY` | Gemini API key. Read by the server (`server/index.mjs`) from the environment or `.env.local`. Never sent to the browser. |
 
-There is no `.env.example`. Create a local, git-ignored `.env.local` with this variable. Caution: `vite.config.ts` injects the key into the client bundle (`process.env.API_KEY`), so anyone who can load a deployed build can read it. Use a restricted key, or move calls behind a server before deploying publicly. Never commit the value.
+`.env.example` lists the variable name only. Keep real values in the git-ignored `.env.local` or your host's environment. The browser calls `/api/gemini/model-image`, `/try-on` and `/pose`; prompts and the key live on the server. Note the proxy has no authentication or rate limiting, so add those before exposing it publicly.
 
 ## Project structure
 
@@ -42,7 +45,8 @@ There is no `.env.example`. Create a local, git-ignored `.env.local` with this v
 App.tsx                  App state: outfit history, poses, wardrobe
 components/              UI panels (StartScreen, Canvas, WardrobeModal, OutfitStack, ...)
 components/ui/           compare slider and sparkles effect
-services/geminiService.ts  generateModelImage, generateVirtualTryOnImage, generatePoseVariation
+server/index.mjs         Gemini proxy: holds the API key, prompts, request size limit
+services/geminiService.ts  client fetch wrappers: generateModelImage, generateVirtualTryOnImage, generatePoseVariation
 wardrobe.ts              Default wardrobe items
 types.ts, lib/utils.ts   Shared types and helpers
 metadata.json            AI Studio app metadata
