@@ -1,0 +1,17 @@
+{
+  "product": "Fit-Check",
+  "slug": "fit-check",
+  "baseDark": false,
+  "roles": {
+    "bg": "bg-canvas",
+    "surface": "bg-subtle",
+    "ink": "ink-primary",
+    "muted": "ink-muted",
+    "accent": "bg-primary",
+    "onAccent": "ink-on-primary",
+    "border": "border-default",
+    "danger": "danger-border"
+  },
+  "screens": [],
+  "states": []
+}

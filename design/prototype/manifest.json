@@ -1,0 +1,264 @@
+{
+  "product": "Fit-Check",
+  "slug": "fit-check",
+  "fig": "fit-check.fig",
+  "page": "Screens",
+  "start": "Screen / Start Uploader",
+  "generated": "2026-12-04T09:16:40+05:30",
+  "scale": 2,
+  "screens": [
+    {
+      "name": "Screen / Start Uploader",
+      "id": "1402865181:321",
+      "file": "screens/screen-start-uploader.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Screen / Model Generating",
+      "id": "1402865181:344",
+      "file": "screens/screen-model-generating.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Screen / Model Ready",
+      "id": "1402865181:353",
+      "file": "screens/screen-model-ready.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Screen / Dressing Studio (Desktop)",
+      "id": "1402865181:377",
+      "file": "screens/screen-dressing-studio-desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Screen / Model Generation Error",
+      "id": "1402865181:366",
+      "file": "screens/screen-model-generation-error.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Screen / Dressing Studio (Loading)",
+      "id": "1402865181:410",
+      "file": "screens/screen-dressing-studio-loading.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Screen / Dressing Studio (Pose Menu Open)",
+      "id": "1402865181:443",
+      "file": "screens/screen-dressing-studio-pose-menu-open.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "Screen / Dressing Studio (Mobile Expanded)",
+      "id": "1402865181:511",
+      "file": "screens/screen-dressing-studio-mobile-expanded.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "Screen / Dressing Studio (Mobile Collapsed & Loading)",
+      "id": "1402865181:528",
+      "file": "screens/screen-dressing-studio-mobile-collapsed-loading.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "links": [
+    {
+      "from": "Screen / Start Uploader",
+      "hotspot": "State=Default",
+      "to": "Screen / Model Generating",
+      "label": "Upload Photo",
+      "back": false,
+      "bounds": {
+        "x": 152,
+        "y": 336.4,
+        "w": 220,
+        "h": 48
+      }
+    },
+    {
+      "from": "Screen / Model Generating",
+      "hotspot": "Hero Column",
+      "to": "Screen / Model Ready",
+      "label": "Model generation completes",
+      "back": false,
+      "bounds": {
+        "x": 120,
+        "y": 180,
+        "w": 544,
+        "h": 207.6
+      }
+    },
+    {
+      "from": "Screen / Model Ready",
+      "hotspot": "State=Hover",
+      "to": "Screen / Dressing Studio (Desktop)",
+      "label": "Proceed to Styling",
+      "back": false,
+      "bounds": {
+        "x": 362,
+        "y": 337.6,
+        "w": 220,
+        "h": 48
+      }
+    },
+    {
+      "from": "Screen / Model Generating",
+      "hotspot": "State=Generating",
+      "to": "Screen / Model Generation Error",
+      "label": "Generation fails",
+      "back": false,
+      "bounds": {
+        "x": 840,
+        "y": 180,
+        "w": 320,
+        "h": 420
+      }
+    },
+    {
+      "from": "Screen / Model Generation Error",
+      "hotspot": "Hero Column",
+      "to": "Screen / Start Uploader",
+      "label": "Try Again",
+      "back": false,
+      "bounds": {
+        "x": 120,
+        "y": 180,
+        "w": 544,
+        "h": 270.6
+      }
+    },
+    {
+      "from": "Screen / Dressing Studio (Desktop)",
+      "hotspot": "Wardrobe Row 1",
+      "to": "Screen / Dressing Studio (Loading)",
+      "label": "Select garment",
+      "back": false,
+      "bounds": {
+        "x": 1084,
+        "y": 308,
+        "w": 320,
+        "h": 104
+      }
+    },
+    {
+      "from": "Screen / Dressing Studio (Loading)",
+      "hotspot": "Variant=Canvas",
+      "to": "Screen / Dressing Studio (Desktop)",
+      "label": "Generation complete",
+      "back": false,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 1056,
+        "h": 856
+      }
+    },
+    {
+      "from": "Screen / Dressing Studio (Desktop)",
+      "hotspot": "State=Collapsed",
+      "to": "Screen / Dressing Studio (Pose Menu Open)",
+      "label": "Hover pose pill",
+      "back": false,
+      "bounds": {
+        "x": 388,
+        "y": 768,
+        "w": 280,
+        "h": 48
+      }
+    },
+    {
+      "from": "Screen / Dressing Studio (Pose Menu Open)",
+      "hotspot": "State=Menu Open",
+      "to": "Screen / Dressing Studio (Loading)",
+      "label": "Select pose",
+      "back": false,
+      "bounds": {
+        "x": 388,
+        "y": 640,
+        "w": 280,
+        "h": 176
+      }
+    },
+    {
+      "from": "Screen / Dressing Studio (Mobile Expanded)",
+      "hotspot": "Mobile Bottom Sheet",
+      "to": "Screen / Dressing Studio (Mobile Collapsed & Loading)",
+      "label": "Collapse sheet / trigger action",
+      "back": false,
+      "bounds": {
+        "x": 0,
+        "y": 424,
+        "w": 390,
+        "h": 420
+      }
+    },
+    {
+      "from": "Screen / Dressing Studio (Mobile Collapsed & Loading)",
+      "hotspot": "State=Default",
+      "to": "Screen / Start Uploader",
+      "label": "Start Over",
+      "back": false,
+      "bounds": {
+        "x": 16,
+        "y": 16,
+        "w": 132,
+        "h": 36
+      }
+    }
+  ],
+  "flows": [
+    {
+      "name": "Onboarding & Model Creation",
+      "screens": [
+        "Screen / Start Uploader",
+        "Screen / Model Generating",
+        "Screen / Model Ready",
+        "Screen / Dressing Studio (Desktop)"
+      ]
+    },
+    {
+      "name": "Model Generation Error Recovery",
+      "screens": [
+        "Screen / Start Uploader",
+        "Screen / Model Generating",
+        "Screen / Model Generation Error",
+        "Screen / Start Uploader"
+      ]
+    },
+    {
+      "name": "Garment Try-On & Layer Stack",
+      "screens": [
+        "Screen / Dressing Studio (Desktop)",
+        "Screen / Dressing Studio (Loading)",
+        "Screen / Dressing Studio (Desktop)"
+      ]
+    },
+    {
+      "name": "Pose Variation",
+      "screens": [
+        "Screen / Dressing Studio (Desktop)",
+        "Screen / Dressing Studio (Pose Menu Open)",
+        "Screen / Dressing Studio (Loading)",
+        "Screen / Dressing Studio (Desktop)"
+      ]
+    },
+    {
+      "name": "Mobile Sheet & Start Over",
+      "screens": [
+        "Screen / Dressing Studio (Mobile Expanded)",
+        "Screen / Dressing Studio (Mobile Collapsed & Loading)",
+        "Screen / Start Uploader"
+      ]
+    }
+  ]
+}

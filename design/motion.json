@@ -1,0 +1,85 @@
+{
+  "$description": "Motion tokens, CSS @keyframes, and Framer Motion transitions from Fit-Check.",
+  "keyframes": {
+    "fade-in": [
+      {
+        "source": "index.css:12",
+        "steps": {
+          "from": "opacity: 0; transform: translateY(10px);",
+          "to": "opacity: 1; transform: translateY(0);"
+        }
+      }
+    ],
+    "zoom-in": [
+      {
+        "source": "index.css:27",
+        "steps": {
+          "from": "transform: scale(0.95); opacity: 0;",
+          "to": "transform: scale(1); opacity: 1;"
+        }
+      }
+    ],
+    "slide-up": [
+      {
+        "source": "index.css:42",
+        "steps": {
+          "from": "transform: translateY(100%);",
+          "to": "transform: translateY(0);"
+        }
+      }
+    ]
+  },
+  "motion_tokens": {
+    "duration-fast": {
+      "$type": "duration",
+      "$value": "200ms",
+      "source": "components/Canvas.tsx:77"
+    },
+    "duration-medium": {
+      "$type": "duration",
+      "$value": "300ms",
+      "source": "components/Canvas.tsx:119"
+    },
+    "duration-screen": {
+      "$type": "duration",
+      "$value": "400ms",
+      "source": "components/StartScreen.tsx:79"
+    },
+    "duration-view": {
+      "$type": "duration",
+      "$value": "500ms",
+      "source": "App.tsx:227"
+    },
+    "duration-fade": {
+      "$type": "duration",
+      "$value": "600ms",
+      "source": "index.css:23"
+    },
+    "duration-zoom": {
+      "$type": "duration",
+      "$value": "700ms",
+      "source": "index.css:38"
+    },
+    "ease-out-quart": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.25,
+        1,
+        0.5,
+        1
+      ],
+      "source": "index.css:38"
+    },
+    "ease-in-out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "source": "App.tsx:227"
+    }
+  },
+  "reduced_motion_sources": []
+}

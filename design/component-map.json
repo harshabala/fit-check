@@ -1,0 +1,124 @@
+{
+  "components": {
+    "Button · Primary": {
+      "id": "1402865181:10",
+      "source": "components/StartScreen.tsx:91,161; components/CurrentOutfitPanel.tsx:52",
+      "variants": 3
+    },
+    "Button · Secondary": {
+      "id": "1402865181:15",
+      "source": "components/StartScreen.tsx:155",
+      "variants": 2
+    },
+    "Button · Pill": {
+      "id": "1402865181:24",
+      "source": "components/Canvas.tsx:75,150,161",
+      "variants": 4
+    },
+    "Button · Pose Option": {
+      "id": "1402865181:31",
+      "source": "components/Canvas.tsx:135; components/PosePanel.tsx:25",
+      "variants": 3
+    },
+    "Button · Destructive Icon": {
+      "id": "1402865181:36",
+      "source": "components/OutfitStack.tsx:37",
+      "variants": 2
+    },
+    "Tab · Category": {
+      "id": "1402865181:45",
+      "source": "components/WardrobeModal.tsx:107-119",
+      "variants": 4
+    },
+    "Card · Garment": {
+      "id": "1402865181:54",
+      "source": "components/WardrobeModal.tsx:126-143",
+      "variants": 4
+    },
+    "Card · Upload Tile": {
+      "id": "1402865181:61",
+      "source": "components/WardrobeModal.tsx:145-149",
+      "variants": 3
+    },
+    "Row · Outfit Layer": {
+      "id": "1402865181:68",
+      "source": "components/OutfitStack.tsx:20-49",
+      "variants": 3
+    },
+    "Compare · Slider": {
+      "id": "1402865181:75",
+      "source": "components/ui/compare.tsx:24-243; components/StartScreen.tsx:173",
+      "variants": 3
+    },
+    "Pose · Controls": {
+      "id": "1402865181:80",
+      "source": "components/Canvas.tsx:118-170",
+      "variants": 2
+    },
+    "Alert · Error Banner": {
+      "id": "1402865181:81",
+      "source": "App.tsx:267-272",
+      "variants": 1
+    },
+    "Overlay · Loading": {
+      "id": "1402865181:87",
+      "source": "components/Canvas.tsx:101-111; App.tsx:288-299; components/LoadingOverlay.tsx:12-21",
+      "variants": 2
+    },
+    "Chrome · Header & Footer": {
+      "id": "1402865181:92",
+      "source": "components/Header.tsx:8-19; components/Footer.tsx:21-63",
+      "variants": 2
+    }
+  },
+  "screens": {
+    "Screen / Start Uploader": {
+      "id": "1402865181:321",
+      "source": "App.tsx:219-230; components/StartScreen.tsx:71-110"
+    },
+    "Screen / Start Uploader Error": {
+      "id": "1402865181:332",
+      "source": "components/StartScreen.tsx:25-27,98"
+    },
+    "Screen / Model Generating": {
+      "id": "1402865181:344",
+      "source": "components/StartScreen.tsx:112-183"
+    },
+    "Screen / Model Ready": {
+      "id": "1402865181:353",
+      "source": "components/StartScreen.tsx:147-168"
+    },
+    "Screen / Model Generation Error": {
+      "id": "1402865181:366",
+      "source": "components/StartScreen.tsx:138-144"
+    },
+    "Screen / Dressing Studio (Desktop)": {
+      "id": "1402865181:377",
+      "source": "App.tsx:232-285"
+    },
+    "Screen / Dressing Studio (Loading)": {
+      "id": "1402865181:410",
+      "source": "components/Canvas.tsx:100-112"
+    },
+    "Screen / Dressing Studio (Pose Menu Open)": {
+      "id": "1402865181:443",
+      "source": "components/Canvas.tsx:118-170"
+    },
+    "Screen / Dressing Studio (Error)": {
+      "id": "1402865181:476",
+      "source": "App.tsx:267-272"
+    },
+    "Screen / Dressing Studio (Mobile Expanded)": {
+      "id": "1402865181:511",
+      "source": "App.tsx:255-284"
+    },
+    "Screen / Dressing Studio (Mobile Collapsed & Loading)": {
+      "id": "1402865181:528",
+      "source": "App.tsx:256,287-300"
+    },
+    "Screen / Wardrobe Modal (Standalone)": {
+      "id": "1402865181:535",
+      "source": "components/WardrobeSheet.tsx:60-118"
+    }
+  }
+}

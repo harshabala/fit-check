@@ -1,0 +1,117 @@
+{
+  "page": "Screens",
+  "start": "Screen / Start Uploader",
+  "links": [
+    {
+      "from": "Screen / Start Uploader",
+      "hotspot": "State=Default",
+      "to": "Screen / Model Generating",
+      "label": "Upload Photo"
+    },
+    {
+      "from": "Screen / Model Generating",
+      "hotspot": "Hero Column",
+      "to": "Screen / Model Ready",
+      "label": "Model generation completes"
+    },
+    {
+      "from": "Screen / Model Ready",
+      "hotspot": "State=Hover",
+      "to": "Screen / Dressing Studio (Desktop)",
+      "label": "Proceed to Styling"
+    },
+    {
+      "from": "Screen / Model Generating",
+      "hotspot": "State=Generating",
+      "to": "Screen / Model Generation Error",
+      "label": "Generation fails"
+    },
+    {
+      "from": "Screen / Model Generation Error",
+      "hotspot": "Hero Column",
+      "to": "Screen / Start Uploader",
+      "label": "Try Again"
+    },
+    {
+      "from": "Screen / Dressing Studio (Desktop)",
+      "hotspot": "Wardrobe Row 1",
+      "to": "Screen / Dressing Studio (Loading)",
+      "label": "Select garment"
+    },
+    {
+      "from": "Screen / Dressing Studio (Loading)",
+      "hotspot": "Variant=Canvas",
+      "to": "Screen / Dressing Studio (Desktop)",
+      "label": "Generation complete"
+    },
+    {
+      "from": "Screen / Dressing Studio (Desktop)",
+      "hotspot": "State=Collapsed",
+      "to": "Screen / Dressing Studio (Pose Menu Open)",
+      "label": "Hover pose pill"
+    },
+    {
+      "from": "Screen / Dressing Studio (Pose Menu Open)",
+      "hotspot": "State=Menu Open",
+      "to": "Screen / Dressing Studio (Loading)",
+      "label": "Select pose"
+    },
+    {
+      "from": "Screen / Dressing Studio (Mobile Expanded)",
+      "hotspot": "Mobile Bottom Sheet",
+      "to": "Screen / Dressing Studio (Mobile Collapsed & Loading)",
+      "label": "Collapse sheet / trigger action"
+    },
+    {
+      "from": "Screen / Dressing Studio (Mobile Collapsed & Loading)",
+      "hotspot": "State=Default",
+      "to": "Screen / Start Uploader",
+      "label": "Start Over"
+    }
+  ],
+  "flows": [
+    {
+      "name": "Onboarding & Model Creation",
+      "screens": [
+        "Screen / Start Uploader",
+        "Screen / Model Generating",
+        "Screen / Model Ready",
+        "Screen / Dressing Studio (Desktop)"
+      ]
+    },
+    {
+      "name": "Model Generation Error Recovery",
+      "screens": [
+        "Screen / Start Uploader",
+        "Screen / Model Generating",
+        "Screen / Model Generation Error",
+        "Screen / Start Uploader"
+      ]
+    },
+    {
+      "name": "Garment Try-On & Layer Stack",
+      "screens": [
+        "Screen / Dressing Studio (Desktop)",
+        "Screen / Dressing Studio (Loading)",
+        "Screen / Dressing Studio (Desktop)"
+      ]
+    },
+    {
+      "name": "Pose Variation",
+      "screens": [
+        "Screen / Dressing Studio (Desktop)",
+        "Screen / Dressing Studio (Pose Menu Open)",
+        "Screen / Dressing Studio (Loading)",
+        "Screen / Dressing Studio (Desktop)"
+      ]
+    },
+    {
+      "name": "Mobile Sheet & Start Over",
+      "screens": [
+        "Screen / Dressing Studio (Mobile Expanded)",
+        "Screen / Dressing Studio (Mobile Collapsed & Loading)",
+        "Screen / Start Uploader"
+      ]
+    }
+  ]
+}
