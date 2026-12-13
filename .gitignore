@@ -35,3 +35,19 @@ xcuserdata/
 !.env.example
 __pycache__/
 .venv/
+
+# Test / coverage output
+coverage/
+*.lcov
+.vitest-cache/
+
+# Local agent / tool folders
+.claude/
+.worktrees*/
+.aistudio/
+.superpowers/
+.brand-preview/
+
+# Keys and certificates
+*.pem
+*.key
