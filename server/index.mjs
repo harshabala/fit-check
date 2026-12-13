@@ -8,7 +8,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { GoogleGenAI, Modality } from '@google/genai';
 
 const PORT = Number(process.env.PORT || 8787);
@@ -40,21 +40,21 @@ const PROMPTS = {
     `You are an expert fashion photographer AI. Take this image and regenerate it from a different perspective. The person, clothing, and background style must remain identical. The new perspective should be: "${instruction}". Return ONLY the final image.`,
 };
 
-class HttpError extends Error {
+export class HttpError extends Error {
   constructor(status, message) {
     super(message);
     this.status = status;
   }
 }
 
-const toPart = (dataUrl) => {
+export const toPart = (dataUrl) => {
   if (typeof dataUrl !== 'string') throw new HttpError(400, 'Expected an image data URL.');
   const m = /^data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
   if (!m) throw new HttpError(400, 'Invalid image data URL.');
   return { inlineData: { mimeType: m[1], data: m[2] } };
 };
 
-const extractImage = (response) => {
+export const extractImage = (response) => {
   if (response.promptFeedback?.blockReason) {
     const { blockReason, blockReasonMessage } = response.promptFeedback;
     throw new HttpError(422, `Request was blocked. Reason: ${blockReason}. ${blockReasonMessage || ''}`);
@@ -85,7 +85,7 @@ const generate = async (parts) => {
   return extractImage(response);
 };
 
-const routes = {
+export const routes = {
   '/api/gemini/model-image': async (b) => generate([toPart(b.userImage), { text: PROMPTS.modelImage }]),
   '/api/gemini/try-on': async (b) => {
     if (typeof b.category !== 'string' || b.category.length > 32) throw new HttpError(400, 'Invalid category.');
@@ -155,7 +155,7 @@ const serveStatic = async (req, res) => {
   res.end(data);
 };
 
-const server = http.createServer(async (req, res) => {
+export const server = http.createServer(async (req, res) => {
   try {
     const { pathname } = new URL(req.url, 'http://localhost');
     if (pathname.startsWith('/api/')) {
@@ -175,4 +175,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => console.log(`fit-check server listening on http://${HOST}:${PORT}`));
+// Only listen when run directly (`node server/index.mjs`), so tests can import the helpers.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  server.listen(PORT, HOST, () => console.log(`fit-check server listening on http://${HOST}:${PORT}`));
+}
